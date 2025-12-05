@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Granny & Ho Ho Ho Multiverse – Talking Stories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --bg: #050816;
+    --card: #0f1327;
+    --accent1: #00d9ff;
+    --accent2: #ff006e;
+    --accent3: #ffbe0b;
+    --text: #f4f4ff;
+    --muted: #8e90b0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1a1940 0, #050816 55%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+  .shell {
+    max-width: 1000px;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(0,217,255,0.2), rgba(255,0,110,0.18));
+    padding: 2px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+  }
+  .inner {
+    background: radial-gradient(circle at top left, #191c3b 0, #050816 60%);
+    border-radius: 18px;
+    padding: 1.8rem 1.5rem 2.2rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    text-align: center;
+    margin-bottom: .4rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    background: linear-gradient(120deg, var(--accent1), var(--accent3), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .tagline {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  button.story-btn {
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(6,10,40,0.9);
+    color: var(--text);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    transition: all 0.18s ease-out;
+  }
+  button.story-btn span.icon { font-size: 1.2rem; }
+  button.story-btn:hover {
+    border-color: var(--accent1);
+    box-shadow: 0 0 18px rgba(0,217,255,0.35);
+    transform: translateY(-1px);
+  }
+  .hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 50;
+  }
+  .modal-backdrop.active { display: flex; }
+  .modal {
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    background: #090b1a;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-header {
+    padding: 1rem 1.25rem 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .modal-title {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .close-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  .voice-row {
+    padding: 0.4rem 1.25rem 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .voice-btn {
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: #141737;
+    color: var(--text);
+    font-size: 0.78rem;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .voice-btn:hover {
+    border-color: var(--accent1);
+    background: #1b1f46;
+  }
+  .modal-body {
+    padding: 0.4rem 1.25rem 1rem;
+    overflow-y: auto;
+  }
+  .story-text {
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="inner">
+    <h1>Granny &amp; Ho-Ho Multiverse</h1>
+    <p class="tagline">Tri priče. Jedna stranica. Ako ti se ne čita – pusti glasove da rade.</p>
+
+    <div class="buttons">
+      <button class="story-btn" onclick="openModal('granny')">
+        <span class="icon">👵</span>
+        <div>
+          <div><strong>Granny’s Wild Magic Show</strong></div>
+          <div style="font-size:0.78rem;color:var(--muted);">Granny, kaos, magija i malo previše moći…</div>
+        </div>
+      </button>
+      <button class="story-btn" onclick="openModal('ho1')">
+        <span class="icon">🎅</span>
+        <div>
+          <div><strong>Ho Ho Ho! Hoe!</strong></div>
+          <div style="font-size:0.78rem;color:var(--muted);">Santa upada u HO-energiju i gubi kontrolu.</div>
+        </div>
+      </button>
+      <button class="story-btn" onclick="openModal('ho2')">
+        <span class="icon">🔥</span>
+        <div>
+          <div><strong>Hoe, Hoe, Hoe. Ho!</strong></div>
+          <div style="font-size:0.78rem;color:var(--muted);">Prošireni Hoe univerzum, totalni kaos.</div>
+        </div>
+      </button>
+    </div>
+
+    <p class="hint">Tip: najbolje radi u Chrome / Edge. Za čitanje naglas koristi ugrađeni glas preglednika (SpeechSynthesis).</p>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="backdrop">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">PRIČA</div>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="voice-row">
+      <button class="voice-btn" onclick="speakStory(currentStoryId, 'mile')">🎧 Ako ti se ne čita… pusti Mileta</button>
+      <button class="voice-btn" onclick="speakStory(currentStoryId, 'baba')">👵 Baba čita</button>
+      <button class="voice-btn" onclick="speakStory(currentStoryId, 'srpski')">🇷🇸 Srpski glas</button>
+      <button class="voice-btn" onclick="speakStory(currentStoryId, 'bosanski')">🇧🇦 Bosanski glas</button>
+      <button class="voice-btn" onclick="speakStory(currentStoryId, 'zagorje')">🥃 Zagorski kaos</button>
+      <button class="voice-btn" onclick="speakStory(currentStoryId, 'random')">🎲 Random glas</button>
+    </div>
+    <div class="modal-body">
+      <div class="story-text" id="story-granny">Granny’s Wild Magic Show didn’t start as a live... (ovdje ubaci svoj pravi tekst iz granny.txt)</div>
+      <div class="story-text" id="story-ho1" style="display:none;">I see the system message again telling me... (ovdje ide sadržaj Ho Ho Ho! Hoe!.txt)</div>
+      <div class="story-text" id="story-ho2" style="display:none;">🎄🔥 THE HOE-HOE-HOE EXPANDED UNIVERSE ... (ovdje ide sadržaj Hoe, Hoe, Hoe. Ho!.txt)</div>
+      <div class="note">Ako ti ne čita ništa: provjeri jesu li zvukovi dozvoljeni u pregledniku i klikni bilo gdje pa opet gumb.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentStoryId = 'story-granny';
+
+function openModal(which) {
+  const backdrop = document.getElementById('backdrop');
+  const title = document.getElementById('modalTitle');
+  const g = document.getElementById('story-granny');
+  const h1 = document.getElementById('story-ho1');
+  const h2 = document.getElementById('story-ho2');
+  g.style.display = 'none';
+  h1.style.display = 'none';
+  h2.style.display = 'none';
+
+  if (which === 'granny') {
+    g.style.display = 'block';
+    title.textContent = "Granny's Wild Magic Show";
+    currentStoryId = 'story-granny';
+  } else if (which === 'ho1') {
+    h1.style.display = 'block';
+    title.textContent = 'Ho Ho Ho! Hoe!';
+    currentStoryId = 'story-ho1';
+  } else if (which === 'ho2') {
+    h2.style.display = 'block';
+    title.textContent = 'Hoe, Hoe, Hoe. Ho!';
+    currentStoryId = 'story-ho2';
+  }
+
+  backdrop.classList.add('active');
+}
+
+function closeModal() {
+  const backdrop = document.getElementById('backdrop');
+  backdrop.classList.remove('active');
+  window.speechSynthesis.cancel();
+}
+
+// Generic speech helper
+function speakChunk(text, lang, rate, pitch) {
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = rate;
+  u.pitch = pitch;
+  window.speechSynthesis.speak(u);
+}
+
+function speakStory(storyId, mode) {
+  if (!('speechSynthesis' in window)) {
+    alert('Tvoj preglednik ne podržava čitanje naglas (SpeechSynthesis). Probaj u Chrome / Edge.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const el = document.getElementById(storyId);
+  if (!el) return;
+  const text = el.innerText;
+
+  let lang = 'hr-HR';
+  let rate = 1.0;
+  let pitch = 1.0;
+
+  if (mode === 'mile') {
+    speakChunk('E gospođo… ja bum vam to lepo pročital…', 'hr-HR', 0.95, 0.8);
+    lang = 'hr-HR'; rate = 0.98; pitch = 0.9;
+  } else if (mode === 'baba') {
+    speakChunk('A joj sine moj… daj da baba pročita, ti ionak ne buš.', 'hr-HR', 0.9, 1.2);
+    lang = 'hr-HR'; rate = 0.95; pitch = 1.2;
+  } else if (mode === 'srpski') {
+    speakChunk('Brate… aj da ti pročitam ovo ko čovek.', 'sr-RS', 1.0, 1.0);
+    lang = 'sr-RS'; rate = 1.0; pitch = 1.0;
+  } else if (mode === 'bosanski') {
+    speakChunk('Jarane… đe si ba… sjedni, slušaj.', 'bs', 1.0, 1.0);
+    lang = 'bs'; rate = 1.05; pitch = 1.05;
+  } else if (mode === 'zagorje') {
+    let t = text
+      .replace(/šta/gi, 'kaj')
+      .replace(/Šta/gi, 'Kaj')
+      .replace(/ ja /g, ' jaaa ')
+      .replace(/ ne /g, ' nej ')
+      .replace(/ sam /g, ' sem ')
+      .replace(/ću/g, 'bum');
+    speakChunk('Je, je… sad buš čul pravu verziju…', 'hr-HR', 1.0, 1.0);
+    speakChunk(t, 'hr-HR', 1.02, 1.0);
+    return;
+  } else if (mode === 'random') {
+    const modes = ['mile','baba','srpski','bosanski','zagorje'];
+    const pick = modes[Math.floor(Math.random()*modes.length)];
+    speakStory(storyId, pick);
+    return;
+  }
+
+  speakChunk(text, lang, rate, pitch);
+}
+</script>
+</body>
+</html>
